@@ -1,0 +1,65 @@
+{
+  "nominal": {
+    "trials": 50,
+    "correct_diagnosis": 48,
+    "contact_seen": 50,
+    "accepted": 48,
+    "retried": 0,
+    "rms_deg": 0.0003619549767238017,
+    "max_deg": 0.02918169953945733
+  },
+  "partial": {
+    "trials": 50,
+    "correct_diagnosis": 50,
+    "contact_seen": 50,
+    "accepted": 0,
+    "retried": 0,
+    "rms_deg": 0.00022443562012411998,
+    "max_deg": 0.004497288223120225
+  },
+  "offset": {
+    "trials": 50,
+    "correct_diagnosis": 50,
+    "contact_seen": 0,
+    "accepted": 47,
+    "retried": 50,
+    "rms_deg": 0.0002970023178029223,
+    "max_deg": 0.02794569430180076
+  },
+  "block": {
+    "trials": 50,
+    "correct_diagnosis": 50,
+    "contact_seen": 0,
+    "accepted": 0,
+    "retried": 0,
+    "rms_deg": 0.00024130402263241777,
+    "max_deg": 0.004340007676400409
+  },
+  "broken": {
+    "trials": 50,
+    "correct_diagnosis": 50,
+    "contact_seen": 50,
+    "accepted": 0,
+    "retried": 0,
+    "rms_deg": 0.00023178860177237403,
+    "max_deg": 0.004634145703871758
+  },
+  "drag": {
+    "trials": 50,
+    "correct_diagnosis": 50,
+    "contact_seen": 0,
+    "accepted": 0,
+    "retried": 0,
+    "rms_deg": 0.0002198219605261565,
+    "max_deg": 0.004497288223120225
+  },
+  "mute": {
+    "trials": 50,
+    "correct_diagnosis": 48,
+    "contact_seen": 50,
+    "accepted": 0,
+    "retried": 0,
+    "rms_deg": 0.0003589887961601452,
+    "max_deg": 0.028213579854238776
+  }
+}

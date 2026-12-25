@@ -1,0 +1,9 @@
+*.step -diff
+*.png binary
+*.gif binary
+assets/traces.json -diff linguist-generated=true
+assets/policy.json linguist-generated=true
+assets/h1.xml linguist-generated=true
+index.html -diff linguist-generated=true
+experiments/*.npz binary
+*.mp4 binary

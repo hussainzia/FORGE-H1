@@ -1,0 +1,6 @@
+{
+  "name":"forge-h1","version":"1.0.0","private":true,"type":"module",
+  "scripts":{"build":"node tools/pack.mjs","format":"prettier --write studio/* tools/*.mjs"},
+  "dependencies":{"three":"0.178.0"},
+  "devDependencies":{"esbuild":"0.25.12","prettier":"3.6.2"}
+}

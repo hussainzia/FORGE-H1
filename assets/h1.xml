@@ -1,0 +1,156 @@
+<mujoco model="FORGE-H1">
+  <compiler angle="radian" autolimits="true" />
+  <option gravity="0 -9.81 0" timestep="0.002" integrator="implicitfast" />
+  <default>
+    <geom type="box" rgba=".8 .84 .9 1" contype="0" conaffinity="0" />
+  </default>
+  <worldbody>
+    <light pos="0 3 1.5" dir="0 -1 -.5" />
+    <camera name="operator" pos="0 1.32 2.2" xyaxes="1 0 0 0 1 -.07" />
+    <geom pos="0 .34 0" size=".14 .34 .115" rgba=".09 .13 .18 1" />
+    <geom pos="0 .762 .41" size=".59 .018 .235" rgba=".09 .13 .18 1" />
+    <body name="spine" pos="0 0.68 0">
+      <joint name="spine_y" axis="0 1 0" range="-0.6 0.6" armature="0.060000000000000005" damping="6.0" />
+      <joint name="spine_x" axis="1 0 0" range="-0.6 0.6" armature="0.060000000000000005" damping="6.0" />
+      <joint name="spine_z" axis="0 0 1" range="-0.6 0.6" armature="0.060000000000000005" damping="6.0" />
+      <geom size="0.15 0.19 0.092" pos="0 0.405 0" mass="13" />
+      <geom pos="0 .12 0" size=".092 .12 .074" mass="3" rgba=".09 .13 .18 1" />
+      <body name="head" pos="0 0.725 0.012">
+        <joint name="head_y" axis="0 1 0" range="-1.1 1.1" armature="0.003" damping="0.3" />
+        <joint name="head_x" axis="1 0 0" range="-0.55 0.85" armature="0.003" damping="0.3" />
+        <geom size="0.115 0.085 0.09" pos="0 0.09 0" mass="2" />
+        <geom pos="0 .089 .072" size=".105 .053 .033" rgba=".09 .13 .18 1" mass=".1" />
+        <camera name="eyeR" pos="-0.041 0.09 0.11" xyaxes="-1 0 0 0 1 0" />
+        <camera name="eyeL" pos="0.041 0.09 0.11" xyaxes="-1 0 0 0 1 0" />
+      </body>
+      <body name="RArm" pos="-0.251 0.57 0">
+        <joint name="RArm_y" axis="0 1 0" range="-3 3" armature="0.027000000000000003" damping="2.7" />
+        <joint name="RArm_x" axis="1 0 0" range="-3 3" armature="0.027000000000000003" damping="2.7" />
+        <joint name="RArm_z" axis="0 0 1" range="-3 3" armature="0.027000000000000003" damping="2.7" />
+        <geom size="0.056 0.156 0.055" pos="0 -0.156 0" mass="1.85" />
+        <geom type="sphere" size=".086" rgba=".09 .13 .18 1" mass=".38" />
+        <body name="RElbow" pos="0 -0.312 0">
+          <joint name="RElbow_x" axis="1 0 0" range="-2.68 -0.06" armature="0.016" damping="1.6" />
+          <geom size="0.046 0.15 0.044" pos="0 -0.15 0" mass="1.12" />
+          <geom type="sphere" size=".064" rgba=".09 .13 .18 1" mass=".17" />
+          <body name="RPalm" pos="0 -0.3 0">
+            <joint name="RPalm_y" axis="0 1 0" range="-3 3" armature="0.0064" damping="0.64" />
+            <joint name="RPalm_z" axis="0 0 1" range="-3 3" armature="0.0064" damping="0.64" />
+            <joint name="RPalm_x" axis="1 0 0" range="-3 3" armature="0.0064" damping="0.64" />
+            <geom size="0.032 0.048 0.046" pos="0.018 0 0" mass="0.43" />
+            <site name="RTcp" pos="0 0 0" size=".005" />
+            <body name="R0Base" pos="0.045 0.035 -0.018">
+              <joint name="R0Base_z" axis="0 0 1" range="-1.1 1.1" armature="0.00016" damping="0.016" />
+              <geom size="0.02 0.007 0.008" pos="0.02 0 0" mass="0.031" />
+              <body name="R0Tip" pos="0.04 0 0">
+                <joint name="R0Tip_z" axis="0 0 1" range="-1.2 1.2" armature="0.00014000000000000001" damping="0.014" />
+                <geom size="0.018 0.007 0.008" pos="0.018 0 0" mass="0.022" />
+                <site name="R0Pad" pos="0.025 -0.007 0" size=".003" />
+              </body>
+            </body>
+            <body name="R1Base" pos="0.045 0.035 0.018">
+              <joint name="R1Base_z" axis="0 0 1" range="-1.1 1.1" armature="0.00016" damping="0.016" />
+              <geom size="0.02 0.007 0.008" pos="0.02 0 0" mass="0.031" />
+              <body name="R1Tip" pos="0.04 0 0">
+                <joint name="R1Tip_z" axis="0 0 1" range="-1.2 1.2" armature="0.00014000000000000001" damping="0.014" />
+                <geom size="0.018 0.007 0.008" pos="0.018 0 0" mass="0.022" />
+                <site name="R1Pad" pos="0.025 -0.007 0" size=".003" />
+              </body>
+            </body>
+            <body name="R2Base" pos="0.045 -0.035 0">
+              <joint name="R2Base_z" axis="0 0 1" range="-1.1 1.1" armature="0.00016" damping="0.016" />
+              <geom size="0.02 0.007 0.008" pos="0.02 0 0" mass="0.031" />
+              <body name="R2Tip" pos="0.04 0 0">
+                <joint name="R2Tip_z" axis="0 0 1" range="-1.2 1.2" armature="0.00014000000000000001" damping="0.014" />
+                <geom size="0.018 0.007 0.008" pos="0.018 0 0" mass="0.022" />
+                <site name="R2Pad" pos="0.025 0.007 0" size=".003" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="LArm" pos="0.251 0.57 0">
+        <joint name="LArm_y" axis="0 1 0" range="-3 3" armature="0.027000000000000003" damping="2.7" />
+        <joint name="LArm_x" axis="1 0 0" range="-3 3" armature="0.027000000000000003" damping="2.7" />
+        <joint name="LArm_z" axis="0 0 1" range="-3 3" armature="0.027000000000000003" damping="2.7" />
+        <geom size="0.056 0.156 0.055" pos="0 -0.156 0" mass="1.85" />
+        <geom type="sphere" size=".086" rgba=".09 .13 .18 1" mass=".38" />
+        <body name="LElbow" pos="0 -0.312 0">
+          <joint name="LElbow_x" axis="1 0 0" range="-2.68 -0.06" armature="0.016" damping="1.6" />
+          <geom size="0.046 0.15 0.044" pos="0 -0.15 0" mass="1.12" />
+          <geom type="sphere" size=".064" rgba=".09 .13 .18 1" mass=".17" />
+          <body name="LPalm" pos="0 -0.3 0">
+            <joint name="LPalm_y" axis="0 1 0" range="-3 3" armature="0.0064" damping="0.64" />
+            <joint name="LPalm_z" axis="0 0 1" range="-3 3" armature="0.0064" damping="0.64" />
+            <joint name="LPalm_x" axis="1 0 0" range="-3 3" armature="0.0064" damping="0.64" />
+            <geom size="0.032 0.048 0.046" pos="-0.018 0 0" mass="0.43" />
+            <site name="LTcp" pos="0 0 0" size=".005" />
+            <body name="L0Base" pos="-0.045 0.035 -0.018">
+              <joint name="L0Base_z" axis="0 0 1" range="-1.1 1.1" armature="0.00016" damping="0.016" />
+              <geom size="0.02 0.007 0.008" pos="-0.02 0 0" mass="0.031" />
+              <body name="L0Tip" pos="-0.04 0 0">
+                <joint name="L0Tip_z" axis="0 0 1" range="-1.2 1.2" armature="0.00014000000000000001" damping="0.014" />
+                <geom size="0.018 0.007 0.008" pos="-0.018 0 0" mass="0.022" />
+                <site name="L0Pad" pos="-0.025 -0.007 0" size=".003" />
+              </body>
+            </body>
+            <body name="L1Base" pos="-0.045 0.035 0.018">
+              <joint name="L1Base_z" axis="0 0 1" range="-1.1 1.1" armature="0.00016" damping="0.016" />
+              <geom size="0.02 0.007 0.008" pos="-0.02 0 0" mass="0.031" />
+              <body name="L1Tip" pos="-0.04 0 0">
+                <joint name="L1Tip_z" axis="0 0 1" range="-1.2 1.2" armature="0.00014000000000000001" damping="0.014" />
+                <geom size="0.018 0.007 0.008" pos="-0.018 0 0" mass="0.022" />
+                <site name="L1Pad" pos="-0.025 -0.007 0" size=".003" />
+              </body>
+            </body>
+            <body name="L2Base" pos="-0.045 -0.035 0">
+              <joint name="L2Base_z" axis="0 0 1" range="-1.1 1.1" armature="0.00016" damping="0.016" />
+              <geom size="0.02 0.007 0.008" pos="-0.02 0 0" mass="0.031" />
+              <body name="L2Tip" pos="-0.04 0 0">
+                <joint name="L2Tip_z" axis="0 0 1" range="-1.2 1.2" armature="0.00014000000000000001" damping="0.014" />
+                <geom size="0.018 0.007 0.008" pos="-0.018 0 0" mass="0.022" />
+                <site name="L2Pad" pos="-0.025 0.007 0" size=".003" />
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position joint="spine_y" name="spine_y" ctrlrange="-0.6 0.6" kp="3000" kv="150.0" forcerange="-150 150" />
+    <position joint="spine_x" name="spine_x" ctrlrange="-0.6 0.6" kp="3000" kv="150.0" forcerange="-150 150" />
+    <position joint="spine_z" name="spine_z" ctrlrange="-0.6 0.6" kp="3000" kv="150.0" forcerange="-150 150" />
+    <position joint="head_y" name="head_y" ctrlrange="-1.1 1.1" kp="150" kv="7.5" forcerange="-12 12" />
+    <position joint="head_x" name="head_x" ctrlrange="-0.55 0.85" kp="150" kv="7.5" forcerange="-12 12" />
+    <position joint="RArm_y" name="RArm_y" ctrlrange="-3 3" kp="1350" kv="67.5" forcerange="-68 68" />
+    <position joint="RArm_x" name="RArm_x" ctrlrange="-3 3" kp="1350" kv="67.5" forcerange="-68 68" />
+    <position joint="RArm_z" name="RArm_z" ctrlrange="-3 3" kp="1350" kv="67.5" forcerange="-68 68" />
+    <position joint="RElbow_x" name="RElbow_x" ctrlrange="-2.68 -0.06" kp="800" kv="40.0" forcerange="-45 45" />
+    <position joint="RPalm_y" name="RPalm_y" ctrlrange="-3 3" kp="320" kv="16.0" forcerange="-16 16" />
+    <position joint="RPalm_z" name="RPalm_z" ctrlrange="-3 3" kp="320" kv="16.0" forcerange="-16 16" />
+    <position joint="RPalm_x" name="RPalm_x" ctrlrange="-3 3" kp="320" kv="16.0" forcerange="-16 16" />
+    <position joint="R0Base_z" name="R0Base_z" ctrlrange="-1.1 1.1" kp="8" kv="0.4" forcerange="-1.2 1.2" />
+    <position joint="R0Tip_z" name="R0Tip_z" ctrlrange="-1.2 1.2" kp="7" kv="0.35000000000000003" forcerange="-1 1" />
+    <position joint="R1Base_z" name="R1Base_z" ctrlrange="-1.1 1.1" kp="8" kv="0.4" forcerange="-1.2 1.2" />
+    <position joint="R1Tip_z" name="R1Tip_z" ctrlrange="-1.2 1.2" kp="7" kv="0.35000000000000003" forcerange="-1 1" />
+    <position joint="R2Base_z" name="R2Base_z" ctrlrange="-1.1 1.1" kp="8" kv="0.4" forcerange="-1.2 1.2" />
+    <position joint="R2Tip_z" name="R2Tip_z" ctrlrange="-1.2 1.2" kp="7" kv="0.35000000000000003" forcerange="-1 1" />
+    <position joint="LArm_y" name="LArm_y" ctrlrange="-3 3" kp="1350" kv="67.5" forcerange="-68 68" />
+    <position joint="LArm_x" name="LArm_x" ctrlrange="-3 3" kp="1350" kv="67.5" forcerange="-68 68" />
+    <position joint="LArm_z" name="LArm_z" ctrlrange="-3 3" kp="1350" kv="67.5" forcerange="-68 68" />
+    <position joint="LElbow_x" name="LElbow_x" ctrlrange="-2.68 -0.06" kp="800" kv="40.0" forcerange="-45 45" />
+    <position joint="LPalm_y" name="LPalm_y" ctrlrange="-3 3" kp="320" kv="16.0" forcerange="-16 16" />
+    <position joint="LPalm_z" name="LPalm_z" ctrlrange="-3 3" kp="320" kv="16.0" forcerange="-16 16" />
+    <position joint="LPalm_x" name="LPalm_x" ctrlrange="-3 3" kp="320" kv="16.0" forcerange="-16 16" />
+    <position joint="L0Base_z" name="L0Base_z" ctrlrange="-1.1 1.1" kp="8" kv="0.4" forcerange="-1.2 1.2" />
+    <position joint="L0Tip_z" name="L0Tip_z" ctrlrange="-1.2 1.2" kp="7" kv="0.35000000000000003" forcerange="-1 1" />
+    <position joint="L1Base_z" name="L1Base_z" ctrlrange="-1.1 1.1" kp="8" kv="0.4" forcerange="-1.2 1.2" />
+    <position joint="L1Tip_z" name="L1Tip_z" ctrlrange="-1.2 1.2" kp="7" kv="0.35000000000000003" forcerange="-1 1" />
+    <position joint="L2Base_z" name="L2Base_z" ctrlrange="-1.1 1.1" kp="8" kv="0.4" forcerange="-1.2 1.2" />
+    <position joint="L2Tip_z" name="L2Tip_z" ctrlrange="-1.2 1.2" kp="7" kv="0.35000000000000003" forcerange="-1 1" />
+  </actuator>
+  <keyframe>
+    <key name="ready" qpos="0 0 0 0 0 0.4859685 0.06543899 -0.8722488 -1.798456 -0.8107142 -0.6576982 1.673494 -0.16 0.16 -0.16 0.16 0.16 -0.16 -0.924617 -0.2087903 0.7302828 -1.282215 0.7188836 0.7335699 1.559073 0.16 -0.16 0.16 -0.16 -0.16 0.16" ctrl="0 0 0 0 0 0.4859685 0.06543899 -0.8722488 -1.798456 -0.8107142 -0.6576982 1.673494 -0.16 0.16 -0.16 0.16 0.16 -0.16 -0.924617 -0.2087903 0.7302828 -1.282215 0.7188836 0.7335699 1.559073 0.16 -0.16 0.16 -0.16 -0.16 0.16" />
+  </keyframe>
+</mujoco>

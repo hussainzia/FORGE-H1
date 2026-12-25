@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>FORGE-H1 · Connector assembly lab</title>
+    <style>
+      /*CSS*/
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg
+          width="34"
+          height="36"
+          viewBox="0 0 34 36"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M1 6L11 1H33L28 9H11V14H25L20 22H11V30L1 35Z" /></svg
+        >FORGE<span>H1</span>
+      </div>
+      <div class="subhead">Assembly lab</div>
+      <div class="flex"></div>
+      <span class="online"><b></b> Simulation</span>
+      <button id="results">
+        <i data-i="table"></i><span>Benchmarks</span>
+      </button>
+      <button
+        id="download"
+        aria-label="Download cycle data"
+        title="Download cycle data"
+      >
+        <i data-i="save"></i><span>Export</span>
+      </button>
+    </header>
+    <main>
+      <section class="work">
+        <div class="viewport" id="viewport">
+          <canvas
+            id="scene"
+            aria-label="Three dimensional bimanual connector test"
+          ></canvas>
+          <div id="fail" hidden>
+            WebGL 2 is unavailable. Sensor playback is still active.
+          </div>
+          <div class="topleft">
+            <div class="eyebrow"><span class="marker"></span> CELL 01</div>
+            <h1>Connector assembly</h1>
+          </div>
+          <div class="toolbar">
+            <select id="view" aria-label="Camera view">
+              <option value="cell">Orbit view</option>
+              <option value="tool">Gripper view</option>
+              <option value="front">Front view</option>
+              <option value="top">Top view</option>
+            </select>
+            <button id="fit" title="Reset camera" aria-label="Reset camera">
+              <i data-i="fit"></i>
+            </button>
+            <button
+              id="expand"
+              title="Toggle expanded view"
+              aria-label="Toggle expanded view"
+            >
+              <i data-i="expand"></i>
+            </button>
+          </div>
+          <div class="lower">
+            <span class="corner">⌖</span><span>31 DOF</span><em></em
+            ><span id="seed"></span><span class="flex"></span
+            ><span class="hint"
+              >Drag to orbit &nbsp;·&nbsp; Scroll to zoom</span
+            >
+          </div>
+        </div>
+        <div class="transport">
+          <div class="phaseLine">
+            <span class="cap">Cycle</span><strong id="phase">Ready</strong
+            ><span class="flex"></span><time id="clock"></time>
+          </div>
+          <div class="bar">
+            <button class="primary" id="run">
+              <i data-i="play"></i>Run cycle
+            </button>
+            <button id="reset" title="Reset cycle" aria-label="Reset cycle">
+              <i data-i="reset"></i>
+            </button>
+            <input
+              id="scrub"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              aria-label="Cycle timeline"
+            />
+            <select id="speed" aria-label="Playback speed">
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <section class="choice">
+          <div class="row">
+            <label for="scenario" class="cap">Test scenario</label
+            ><span class="flex"></span
+            ><button class="link" id="tune"><i data-i="tune"></i>Setup</button>
+          </div>
+          <select id="scenario"></select>
+          <div id="desc"></div>
+        </section>
+        <div class="tabs">
+          <button class="active" data-tab="signals">Signals</button
+          ><button data-tab="joints">Joints</button
+          ><button data-tab="events">Events</button>
+        </div>
+        <section class="panel" id="signals">
+          <div class="chartTop">
+            <span class="legend"></span>Axial force <span class="flex"></span
+            ><strong id="force"></strong> N
+          </div>
+          <canvas
+            id="chart"
+            aria-label="Axial force trace over time in newtons"
+          ></canvas>
+          <div class="readings">
+            <div>Insertion depth <b id="depth"></b></div>
+            <div>Lateral force <b id="side"></b></div>
+            <div>Electrical contact <b id="elec"></b></div>
+            <div>Latch click <b id="click"></b></div>
+          </div>
+        </section>
+        <section class="panel" id="joints" hidden>
+          <div class="cap">Joint · degrees · torque (Nm)</div>
+          <div id="jointlist"></div>
+        </section>
+        <section class="panel" id="events" hidden><div id="log"></div></section>
+        <section class="verdict">
+          <div class="row">
+            <span class="cap">Inspection</span><span class="flex"></span
+            ><span id="attempt"></span>
+          </div>
+          <div id="state"></div>
+          <div id="reason"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="mtitle"></h2>
+        <div class="flex"></div>
+        <button aria-label="Close" id="close">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script id="records" type="text/plain">
+      DATA_HERE
+    </script>
+    <script>
+      /*APP*/
+    </script>
+  </body>
+</html>
